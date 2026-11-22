@@ -140,3 +140,41 @@ Browser tests can intercept inference for UI validation; **only recorded hosted 
 ## License
 
 Built for **MozFest Developers Wilding Online 2026** using **Mozilla Otari**. Licensed under [MIT](LICENSE).
+
+---
+
+## Cloud Engineering & DevOps
+
+*Project-specific engineering evidence; only repository-supported capabilities are listed.*
+
+### Cloud platforms
+- Vercel-hosted Next.js App Router UI and server-side Otari gateway integration.
+- No application database; model choices and recent runs are browser-scoped, and inference credentials remain server-side.
+
+### DevOps & CI/CD
+- Local build, typecheck and browser-validation commands are documented.
+- No verified containerized hosting, Terraform, Kubernetes or managed database is claimed.
+
+### Networking & API engineering
+- Bounded model-evaluation requests, server-held gateway secrets and source-linked execution receipts.
+- Provider fallback, request controls and API error cases are documented rather than represented as autonomous production traffic routing.
+
+### Monitoring & reliability
+- Test cases compare outputs with known answers and preserve inspectable gateway evidence.
+- Public inference has usage/spend limits; full durable public rate limiting must be configured before unrestricted access.
+
+### Architecture & infrastructure diagram
+
+```mermaid
+flowchart LR
+  U[Developer] --> V[Next.js app on Vercel]
+  V --> R[Server evaluation routes]
+  R --> G[Mozilla Otari gateway]
+  U --> L[Browser-scoped model choice and run state]
+```
+
+**Deployment:** https://modelswitch-lab.vercel.app
+
+**Technical documentation and evidence:** [Architecture](docs/ARCHITECTURE.md) · [Otari integration](docs/OTARI_INTEGRATION.md) · [Execution proof](docs/OTARI_PROOF.md) · [Testing](docs/TESTING.md).
+
+**Current limits:** No central database, silent production model switching, or infrastructure-as-code environment is claimed.
